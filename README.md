@@ -1,43 +1,31 @@
-# Shivam Raut — Personal Portfolio
+# Shivam Raut | Portfolio
 
-This is my personal portfolio website, showcasing my projects, skills, and experience in AI/ML, computer vision, and full-stack development.
+Personal portfolio of a Computer Engineering student (University of Mumbai, 2027) focused on **data analytics** and **machine learning**.
 
-🔗 **Live site:** [www.shivamraut.me](https://www.shivamraut.me)
+**Live site:** [shivamraut.me](https://www.shivamraut.me)
 
-## Tech Stack
+## About the Site
 
-- **Framework:** TanStack Start
-- **Language:** TypeScript
-- **UI Library:** React
-- **Styling:** Tailwind CSS
+- Built with TanStack Start, React, TypeScript and Tailwind CSS
+- Contact form with reCAPTCHA, rate limiting and email delivery through a secure server route
+- Hosted on Vercel with a custom domain
 
-## Deployment
+## Run Locally
 
-- **Domain:** Purchased from [Namecheap](https://www.namecheap.com)
-- **Hosting:** Deployed on [Vercel](https://vercel.com)
-
-## Getting Started
-
-To run this project locally, you'll need [Node.js](https://nodejs.org) and npm installed ([install via nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
-
-```sh
-# Clone the repository
-git clone <this-repository-url>
-
-# Navigate into the project directory
-cd <repository-name>
-
-# Install dependencies
+```bash
+git clone https://github.com/shivamraut747-ux/shivam-raut-personal-portfolio.git
+cd shivam-raut-personal-portfolio
 npm install
-
-# Start the development server
 npm run dev
 ```
-## Project Status
 
-Live and actively maintained.
-I continue to improve the portfolio by adding new projects, refining the design, and updating my technical experience.
+Copy `.env.example` to `.env` and add your own keys for the contact form.
 
-## Contact
+## Connect
 
-Have feedback or want to connect? Reach out through the contact section on [www.shivamraut.me](https://www.shivamraut.me).
+- LinkedIn: [shivam-raut-9a9986376](https://www.linkedin.com/in/shivam-raut-9a9986376)
+- Website: [shivamraut.me](https://www.shivamraut.me)
+
+## License
+
+MIT
