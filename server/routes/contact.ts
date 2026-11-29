@@ -260,7 +260,7 @@ async function verifyRecaptcha(
   }
 }
 
-const IS_CONTACT_FORM_PAUSED = true;
+const IS_CONTACT_FORM_PAUSED = false;
 
 // ============================================================================
 // EMAIL TRANSPORTER CONFIGURATION (Nodemailer + Gmail)

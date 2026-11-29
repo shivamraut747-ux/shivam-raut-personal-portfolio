@@ -397,7 +397,7 @@ export function PortfolioHome({ targetSection }: PortfolioHomeProps) {
     validateField(name as "name" | "email" | "message", value);
   };
 
-  const IS_CONTACT_FORM_PAUSED = true;
+  const IS_CONTACT_FORM_PAUSED = false;
 
   const handleContactSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

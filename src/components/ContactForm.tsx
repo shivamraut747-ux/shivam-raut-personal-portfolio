@@ -95,7 +95,7 @@ export function ContactForm({ className = "", onSuccess }: ContactFormProps) {
     !errors.email &&
     !errors.message;
 
-  const IS_CONTACT_FORM_PAUSED = true;
+  const IS_CONTACT_FORM_PAUSED = false;
 
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
