@@ -51,7 +51,7 @@ export default {
     try {
       const url = new URL(request.url);
 
-      // Handle secure contact form API endpoint directly in Cloudflare Worker
+      // Handle secure contact form API endpoint directly in server entry (Vercel / Node runtime)
       if (url.pathname === "/api/contact") {
         if (request.method === "OPTIONS") {
           return handleContactOptions(request);

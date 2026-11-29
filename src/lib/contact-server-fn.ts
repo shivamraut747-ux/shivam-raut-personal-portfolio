@@ -1,7 +1,25 @@
 import { createServerFn } from "@tanstack/react-start";
-import nodemailer from "nodemailer";
 
-const IS_CONTACT_FORM_PAUSED = true;
+const IS_CONTACT_FORM_PAUSED = false;
+
+async function sendWithResend(
+  apiKey: string,
+  m: { to: string; replyTo: string; subject: string; text: string; html: string },
+) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "Portfolio Contact <contact@shivamraut.me>",
+      to: [m.to],
+      reply_to: m.replyTo,
+      subject: m.subject,
+      text: m.text,
+      html: m.html,
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
 
 // In-memory rate limiting map for edge runtime
 interface RateLimitEntry {
@@ -219,12 +237,11 @@ export const submitContactForm = createServerFn({ method: "POST" })
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
 
-    // 6. Gmail SMTP Dispatch
-    const gmailUser = process.env["EMAIL_USER"] || "";
-    const gmailPass = process.env["EMAIL_PASS"] || "";
-    const recipient = process.env["RECIPIENT_EMAIL"] || gmailUser;
+    // 6. Resend API Dispatch
+    const resendKey = process.env["RESEND_API_KEY"];
+    const recipient = process.env["RECIPIENT_EMAIL"] || "shivamraut.contact@proton.me";
 
-    if (!gmailUser || !gmailPass) {
+    if (!resendKey) {
       return {
         success: false,
         error: "The contact form is currently paused. Please reach out via social media.",
@@ -232,19 +249,10 @@ export const submitContactForm = createServerFn({ method: "POST" })
     }
 
     try {
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: gmailUser,
-          pass: gmailPass,
-        },
-      });
-
-      await transporter.sendMail({
-        from: `"Portfolio Contact Form" <${gmailUser}>`,
+      await sendWithResend(resendKey, {
         to: recipient,
-        replyTo: safeEmail,
-        subject: `New Portfolio Inquiry from ${safeName}`,
+        replyTo: email,
+        subject: `New Portfolio Inquiry from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">

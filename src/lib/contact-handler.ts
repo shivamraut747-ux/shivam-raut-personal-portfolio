@@ -14,10 +14,27 @@
  * ============================================================================
  */
 
-import nodemailer from "nodemailer";
-
 // Configuration
-const IS_CONTACT_FORM_PAUSED = true;
+const IS_CONTACT_FORM_PAUSED = false;
+
+async function sendWithResend(
+  apiKey: string,
+  m: { to: string; replyTo: string; subject: string; text: string; html: string },
+) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "Portfolio Contact <contact@shivamraut.me>",
+      to: [m.to],
+      reply_to: m.replyTo,
+      subject: m.subject,
+      text: m.text,
+      html: m.html,
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
 
 // ----------------------------------------------------------------------------
 // SECURITY LAYER 5: IN-MEMORY RATE LIMITER (Edge Worker Sliding Window)
@@ -388,12 +405,12 @@ export async function handleContactSubmission(request: Request, env: unknown): P
   const safeEmail = escapeHtml(trimmedEmail);
   const safeMessage = escapeHtml(trimmedMessage).replace(/\n/g, "<br/>");
 
-  // 8. DISPATCH VIA GMAIL SMTP (WORKER-MAILER)
-  const gmailUser = envObj["EMAIL_USER"] || process.env["EMAIL_USER"] || "";
-  const gmailPass = envObj["EMAIL_PASS"] || process.env["EMAIL_PASS"] || "";
-  const recipient = envObj["RECIPIENT_EMAIL"] || process.env["RECIPIENT_EMAIL"] || gmailUser;
+  // 8. DISPATCH VIA RESEND API
+  const resendKey = envObj["RESEND_API_KEY"] || process.env["RESEND_API_KEY"];
+  const recipient =
+    envObj["RECIPIENT_EMAIL"] || process.env["RECIPIENT_EMAIL"] || "shivamraut.contact@proton.me";
 
-  if (!gmailUser || !gmailPass) {
+  if (!resendKey) {
     return new Response(
       JSON.stringify({
         success: false,
@@ -404,19 +421,10 @@ export async function handleContactSubmission(request: Request, env: unknown): P
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: gmailUser,
-        pass: gmailPass,
-      },
-    });
-
-    await transporter.sendMail({
-      from: `"Portfolio Contact Form" <${gmailUser}>`,
+    await sendWithResend(resendKey, {
       to: recipient,
-      replyTo: safeEmail,
-      subject: `New Portfolio Inquiry from ${safeName}`,
+      replyTo: trimmedEmail,
+      subject: `New Portfolio Inquiry from ${trimmedName}`,
       text: `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nIP: ${anonymizeIp(
         clientIp
       )}\n\nMessage:\n${trimmedMessage}`,
