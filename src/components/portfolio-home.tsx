@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ReactLenis } from "lenis/react";
 import shivamPhoto from "@/assets/shivam-raut-photo.jpg";
-import faceDetectionDashboard from "@/assets/face-detection-dashboard.png";
 import Component, { ProjectData } from "@/components/ui/stacking-card";
 import { GlowCard } from "@/components/ui/glow-card";
 import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
@@ -10,71 +9,45 @@ import { SKILLS_CAROUSEL_SLIDES } from "@/components/ui/demo";
 import { submitContactForm } from "@/lib/contact-server-fn";
 
 /* =========================================================================
-   PROJECTS DATA (4 Projects)
+   PROJECTS DATA (3 Projects)
    ========================================================================= */
 export const projectsData: ProjectData[] = [
   {
-    title: "Face Detection System",
-    description: `A real-time facial recognition attendance system built with Python, Streamlit, and OpenCV, with an admin-protected dashboard.
+    title: "Blinkit Sales Analysis",
+    description: `An interactive Excel dashboard analyzing grocery sales across products and outlets.
 
 Key features:
-- Live face recognition via webcam (face_recognition + OpenCV)
-- Auto-marks timestamped attendance per subject, with duplicate detection
-- Admin access with subject and teacher management
-- Student registry plus reports and analytics tabs`,
-    link: faceDetectionDashboard,
-    imageAlt: "Smart Attendance Identity Dashboard built with Streamlit",
-    imageFit: "contain",
+- Cleaned inconsistent labels in 8,523 records
+- Built the dashboard with Power Query, PivotTables and slicers
+- Found that Low Fat items drove 64% of sales and Tier 3 outlets led at $472.1K`,
+    link: "/blinkit-sales.png",
     color: "#1e293b",
     tags: [
-      "Python",
-      "Streamlit",
-      "OpenCV",
-      "Computer Vision",
-      "Machine Learning",
-      "CNN",
+      "Excel",
+      "Power Query",
+      "PivotTables",
+      "Data Analytics",
     ],
-    githubUrl: "https://github.com/shivamraut747-ux/Face-Detection-System",
+    githubUrl: "https://github.com/shivamraut747-ux/blinkit-sales-analysis-excel-dashboard",
   },
   {
-    title: "Blood Cell Classifier",
-    description: `An end-to-end Deep Learning and Computer Vision system for automated white blood cell classification from peripheral blood smears.
+    title: "Customer Shopping Behavior Analysis",
+    description: `An analysis of what drives customer spending, using Python, MySQL and Power BI.
 
 Key features:
-- Fine-tuned EfficientNetB3 CNN trained on 17,000+ smear images
-- 97.5% holdout test accuracy across 6 leukocyte cell lineages
-- Clinical Streamlit app with multi-view isolation & Plotly charts`,
-    link: "/blood-cell-classifier.png",
-    color: "#3b1d28",
-    tags: [
-      "Python",
-      "TensorFlow",
-      "Keras",
-      "EfficientNetB3",
-      "Deep Learning",
-      "Streamlit",
-    ],
-    githubUrl: "https://github.com/shivamraut747-ux/Blood-Cell-Classifier",
-  },
-  {
-    title: "Spam Email Detection",
-    description: `A machine learning system for classifying emails as Spam or Ham, built with a modular NLP pipeline architecture.
-
-Key features:
-- Multi-model evaluation across SVM, Random Forest, and Logistic Regression
-- Interactive Streamlit app with single-email analysis and batch .mbox processing
-- Explainable trigger token highlight and confidence scoring metrics`,
-    link: "/spam-email-detection.png",
+- Cleaned 3,900 purchase records with Pandas
+- Answered 15 business questions in MySQL using CTEs and window functions
+- Built a Power BI dashboard and flagged 554 loyal customers rated below 3 as a retention risk`,
+    link: "/customer-shopping.png",
     color: "#1e1b4b",
     tags: [
       "Python",
-      "Scikit-Learn",
-      "NLP",
-      "Machine Learning",
-      "Streamlit",
       "Pandas",
+      "MySQL",
+      "Power BI",
+      "Data Analytics",
     ],
-    githubUrl: "https://github.com/shivamraut747-ux/Spam-Email-Detection",
+    githubUrl: "https://github.com/shivamraut747-ux/customer-shopping-behavior-analysis",
   },
   {
     title: "SuperStore Sales Forecast",
@@ -568,7 +541,7 @@ export function PortfolioHome({ targetSection }: PortfolioHomeProps) {
                 <div className="projects-header-block">
                   <h1 className="projects-title">projects.</h1>
                   <p className="projects-intro">
-                    AI/ML systems and data analytics projects I've built.
+                    Data analytics projects I've built.
                   </p>
                 </div>
 
