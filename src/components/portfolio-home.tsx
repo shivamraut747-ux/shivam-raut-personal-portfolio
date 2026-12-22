@@ -561,7 +561,7 @@ export function PortfolioHome({ targetSection }: PortfolioHomeProps) {
                 <div className="skills-header-block">
                   <h1 className="skills-title">skills.</h1>
                   <p className="skills-intro">
-                    Here are some of the technologies and tools I use to build useful things.
+                    Tools and technologies I use to clean, analyze and visualize data.
                   </p>
                 </div>
 
