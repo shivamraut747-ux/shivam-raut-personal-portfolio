@@ -1,7 +1,6 @@
 import { Github, Instagram, Menu, X } from "lucide-react";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import shivamLogo from "@/assets/wmremove-transformed.png";
 import { LimelightNav, NavItem } from "@/components/ui/limelight-nav";
 import TactileButton from "@/components/ui/tactile-button";
 import Switch from "@/components/ui/sky-toggle";
@@ -161,7 +160,7 @@ export function SiteHeader({ activeItem }: { activeItem?: string }) {
           className="brand-mark"
           aria-label="Shivam Raut home"
         >
-          <img className="brand-logo" src={shivamLogo} alt="" />
+          <img className="brand-logo" src="/sr-logo.svg" alt="" />
         </a>
         <div className="header-resume-cta">
           <TactileButton
