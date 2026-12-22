@@ -534,14 +534,15 @@ export function PortfolioHome({ targetSection }: PortfolioHomeProps) {
                       >
                         Shivam Raut
                       </span>
-                      , a Full-Stack Web Developer based in Maharashtra, India.
+                      , an aspiring Data Analyst based in Maharashtra, India.
                     </p>
 
                     <div className="about-body">
                       <p>
-                        I enjoy using technology to solve problems and build useful web applications.
-                        When I'm not coding or exploring new tools, you'll find me watching web
-                        series, playing CODM, or exploring nature.
+                        I'm a final-year Computer Engineering student who uses SQL, Python, Power BI
+                        and Excel to turn raw data into clear insights. I've built dashboards and
+                        analysis projects on customer behavior, grocery sales and retail
+                        forecasting.
                       </p>
                     </div>
                   </div>
