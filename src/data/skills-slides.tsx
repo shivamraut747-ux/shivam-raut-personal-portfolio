@@ -35,32 +35,28 @@ const SKILLS_CONFIG: SkillDef[] = [
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
   },
   {
-    name: "MongoDB",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  },
-  {
-    name: "Tableau",
-    logo: "/tableau-logo.svg",
+    name: "Power BI",
+    logo: "/power-bi-logo.svg",
   },
   {
     name: "Excel",
     logo: "/excel-logo.svg",
   },
   {
-    name: "Power BI",
-    logo: "/power-bi-logo.svg",
+    name: "Pandas",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
   },
   {
-    name: "JavaScript",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    name: "NumPy",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
   },
   {
-    name: "HTML5",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+    name: "Matplotlib",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg",
   },
   {
-    name: "CSS3",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+    name: "Jupyter",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
   },
   {
     name: "Git",
@@ -90,7 +86,9 @@ export const SKILLS_CAROUSEL_SLIDES: CoverflowSlide[] = SKILLS_CONFIG.map((skill
           <img
             src={skill.logo}
             alt={skill.name}
-            className="h-[60%] w-[60%] select-none object-contain transition-transform duration-300 group-hover:scale-105"
+            className={`h-[60%] w-[60%] select-none object-contain transition-transform duration-300 group-hover:scale-105${
+              skill.name === "Pandas" ? " brightness-0 invert" : ""
+            }`}
             draggable={false}
           />
         )}
