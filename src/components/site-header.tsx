@@ -167,8 +167,8 @@ export function SiteHeader({ activeItem }: { activeItem?: string }) {
           <TactileButton
             label="Resume"
             className="resume-tactile-btn"
-            href="/Shivam_Vilas_Raut_Resume.pdf"
-            onClick={() => window.open("/Shivam_Vilas_Raut_Resume.pdf", "_blank")}
+            href="/Shivam_Vilas_Raut_Resume.pdf?v=2"
+            onClick={() => window.open("/Shivam_Vilas_Raut_Resume.pdf?v=2", "_blank")}
           />
         </div>
         <div className="desktop-nav-wrap">
@@ -258,9 +258,9 @@ export function SiteHeader({ activeItem }: { activeItem?: string }) {
               <TactileButton
                 label="Resume"
                 className="resume-tactile-btn"
-                href="/Shivam_Vilas_Raut_Resume.pdf"
+                href="/Shivam_Vilas_Raut_Resume.pdf?v=2"
                 onClick={() => {
-                  window.open("/Shivam_Vilas_Raut_Resume.pdf", "_blank");
+                  window.open("/Shivam_Vilas_Raut_Resume.pdf?v=2", "_blank");
                   setTimeout(() => setMenuOpen(false), 500);
                 }}
               />
