@@ -539,10 +539,9 @@ export function PortfolioHome({ targetSection }: PortfolioHomeProps) {
 
                     <div className="about-body">
                       <p>
-                        I'm a final-year Computer Engineering student who uses SQL, Python, Power BI
-                        and Excel to turn raw data into clear insights. I've built dashboards and
-                        analysis projects on customer behavior, grocery sales and retail
-                        forecasting.
+                        Final-year Computer Engineering student who enjoys finding answers in data.
+                        I work with SQL, Python, Power BI and Excel to clean data, build dashboards
+                        and turn numbers into clear insights.
                       </p>
                     </div>
                   </div>
