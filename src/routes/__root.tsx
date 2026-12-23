@@ -75,12 +75,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Shivam Raut" },
-      { name: "description", content: "Personal website of Shivam Raut" },
+      {
+        name: "description",
+        content:
+          "Shivam Raut, final-year Computer Engineering student and aspiring Data Analyst. Explore my projects, skills and experience.",
+      },
       { name: "author", content: "Shivam Raut" },
       { property: "og:title", content: "Shivam Raut" },
-      { property: "og:description", content: "Personal website of Shivam Raut" },
+      {
+        property: "og:description",
+        content:
+          "Shivam Raut, final-year Computer Engineering student and aspiring Data Analyst. Explore my projects, skills and experience.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:description",
+        content:
+          "Shivam Raut, final-year Computer Engineering student and aspiring Data Analyst. Explore my projects, skills and experience.",
+      },
     ],
     links: [
       {
